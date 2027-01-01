@@ -51,10 +51,16 @@ extern crate std;
 mod mutex;
 mod key;
 mod rwlock;
+#[cfg(feature = "async")]
+mod future;
+#[cfg(feature = "tokio")]
+pub mod tokio;
 
 pub use key::SortKey;
 pub use mutex::{SortMutex, SortMutexGuard};
 pub use rwlock::{SortRwLock, SortReadGuard, SortWriteGuard};
+#[cfg(feature = "async")]
+pub use future::{AsyncLockGroup, AsyncSortableLock};
 
 /// A lock that can be locked in a way that ensures that multiple locks are always locked in the
 /// same order..
