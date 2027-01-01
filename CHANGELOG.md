@@ -1,3 +1,14 @@
+<a name="v0.3.0"></a>
+## New Features
+* Added `AsyncSortableLock` and `AsyncLockGroup` to support locks that return a `Future`.
+* Added support for the `tokio` crate.
+
+## Dependencies
+* Update spin requirement from 0.9.8 to 0.10.0 by @dependabot[bot] in https://github.com/WhyAreAllTheseTaken/sortlock/pull/2
+* Update spin requirement from 0.10.0 to 0.12.2 by @dependabot[bot] in https://github.com/WhyAreAllTheseTaken/sortlock/pull/7
+
+**Full Changelog**: https://github.com/WhyAreAllTheseTaken/sortlock/compare/v0.2.0...v0.3.0
+
 <a name="v0.2.0"></a>
 # [Sort Lock 0.2.0 (v0.2.0)](https://github.com/WhyAreAllTheseTaken/sortlock/releases/tag/v0.2.0) - 18 Aug 2024
 
