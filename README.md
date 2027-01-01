@@ -45,3 +45,5 @@ println!("{}", *guard2);
 ## Feature Flags
 To support `no-std` environments this crate can fall back to using `spin`'s `Mutex` and `RwLock` types. This can be done by disabiling the `std` feature.
 
+Support for async locks is provided by the `async` feature. For tokio support specifically enable the `tokio` feature.
+
