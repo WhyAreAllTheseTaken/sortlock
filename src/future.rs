@@ -30,6 +30,17 @@ pub trait AsyncLockGroup {
     fn lock_all(self) -> impl Future<Output = Self::Locked>;
 }
 
+impl <T: AsyncSortableLock> AsyncLockGroup for (T, ) {
+    type Locked = T::Guard;
+
+    fn lock_all(self) -> impl Future<Output = Self::Locked> {
+        async move {
+            self.0.lock_presorted().await
+        }
+    }
+}
+
+
 impl <T: AsyncSortableLock> AsyncLockGroup for T {
     type Locked = T::Guard;
 

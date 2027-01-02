@@ -90,6 +90,14 @@ pub trait LockGroup {
     fn lock_all(self) -> Self::Locked;
 }
 
+impl <T: SortableLock> LockGroup for (T, ) {
+    type Locked = T::Guard;
+
+    fn lock_all(self) -> Self::Locked {
+        self.0.lock_presorted()
+    }
+}
+
 impl <T: SortableLock> LockGroup for T {
     type Locked = T::Guard;
 
