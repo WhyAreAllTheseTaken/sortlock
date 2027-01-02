@@ -1,3 +1,9 @@
+<a name="v0.4.0"></a>
+## New Changes
+* Implement `LockGroup` and `AsyncLockGroup` on tuples with one element.
+
+**Full Changelog**: https://github.com/WhyAreAllTheseTaken/sortlock/compare/v0.3.0...v0.4.0
+
 <a name="v0.3.0"></a>
 ## New Features
 * Added `AsyncSortableLock` and `AsyncLockGroup` to support locks that return a `Future`.
